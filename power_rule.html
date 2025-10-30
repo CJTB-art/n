@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Power Rule - Exponent Laws</title>
+    <script
+      type="text/javascript"
+      async
+      src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"
+    ></script>
+    <style>
+      /* Base styles */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #a8edea, #fed6e3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+        flex-direction: column;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: -10px;
+        color: #1976d2;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .example-box {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        background-color: var(--card-bg);
+        padding: 20px;
+        padding-top: 0px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.6s ease;
+        width: 80%;
+        max-width: 800px;
+      }
+
+      .discussion {
+        font-size: 1.1rem;
+        color: #444;
+      }
+
+      .discussion h2 {
+        font-size: 1.5rem;
+        color: #1976d2;
+      }
+
+      /* White box background for problem, steps, and explanation */
+      .problem {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: -30px;
+      }
+
+      .steps {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .explanation {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .problem {
+        font-size: 1.6rem;
+        font-weight: bold;
+        text-align: center;
+        color: #0073e6;
+      }
+
+      /* Layout for the example steps and explanation */
+      .example {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2-column layout */
+        gap: 20px;
+        position: relative;
+      }
+
+      .steps li {
+        margin-bottom: 12px;
+        font-weight: 500;
+      }
+
+      .explanation div {
+        margin-bottom: 18px;
+      }
+
+      /* Button styles */
+      .next-btn {
+        background-color: white; /* Set button background to white */
+        color: #1976d2; /* Blue text */
+        padding: 12px 30px;
+        border: 2px solid #1976d2; /* Blue border */
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        text-align: center;
+        white-space: nowrap;
+        width: auto;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        align-self: center;
+      }
+
+      .next-btn:hover {
+        background-color: #1976d2; /* Blue background on hover */
+        color: white; /* White text on hover */
+        transform: scale(1.05);
+      }
+
+      .back-btn {
+        background-color: #ffffff; /* Light gray background */
+        color: #333; /* Dark text color */
+        padding: 12px 30px;
+        border: 2px solid #7d7d7d; /* Light gray border */
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        margin-top: -20px;
+        width: 11pc;
+        transition: background-color 0.3s ease, transform 0.3s ease,
+          border-color 0.3s ease;
+        align-self: center;
+      }
+
+      .back-btn:hover {
+        background-color: #ddd; /* Darker gray on hover */
+        border-color: #706f6f; /* Darker border color on hover */
+        transform: scale(1.05);
+      }
+
+      /* Fade-in animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInStep {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Power Rule: Simplifying Exponent Expressions</h1>
+    </header>
+
+    <section class="example-box">
+      <!-- Discussion Section -->
+      <div class="discussion">
+        <h2>Power Rule</h2>
+        <p>
+          The Power Rule of exponents states that when you raise a power to a
+          power, you multiply the exponents:
+          <span>\(({a^m})^n\) = \( a^{m \cdot n} \)</span>.
+        </p>
+      </div>
+
+      <!-- Example Section -->
+      <div id="example-container">
+        <!-- One example will be displayed at a time -->
+        <div class="problem">Simplify (x<sup>3</sup>)<sup>4</sup></div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponents.</li>
+            <li>Step 2: Multiply the exponents.</li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are raising <span>x</span> to the power
+              of 3, and then raising the result to the power of 4.
+            </div>
+            <div><strong>Exponents:</strong> We have exponents 3 and 4.</div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              <span>x<sup>12</sup></span
+              >.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <button id="next-example" class="next-btn">Next Example</button>
+      <button
+        id="back-button"
+        class="back-btn"
+        onclick="window.location.href='review.html'"
+      >
+        Back to Review
+      </button>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const nextButton = document.getElementById("next-example");
+        const exampleContainer = document.getElementById("example-container");
+
+        let currentExampleIndex = 0;
+
+        // Example data (5 examples)
+        const examples = [
+          {
+            problem: "Simplify (x<sup>3</sup>)<sup>4</sup>",
+            steps: [
+              "Step 1: Identify the base and exponents → base = x, exponents = 3 and 4",
+              "Step 2: Multiply the exponents → 3 × 4 = 12",
+              "Step 3: Simplified expression → x<sup>12</sup>",
+            ],
+            explanation: [
+              "We are raising x to the power of 3, and then raising the result to the power of 4.",
+              "The exponents are 3 and 4.",
+              "The result is x raised to the power of 12.",
+            ],
+          },
+          {
+            problem: "Simplify (y<sup>2</sup>)<sup>5</sup>",
+            steps: [
+              "Step 1: Identify the base and exponents → base = y, exponents = 2 and 5",
+              "Step 2: Multiply the exponents → 2 × 5 = 10",
+              "Step 3: Simplified expression → y<sup>10</sup>",
+            ],
+            explanation: [
+              "We are raising y to the power of 2, and then raising the result to the power of 5.",
+              "The exponents are 2 and 5.",
+              "The result is y raised to the power of 10.",
+            ],
+          },
+          {
+            problem: "Simplify (a<sup>4</sup>)<sup>3</sup>",
+            steps: [
+              "Step 1: Identify the base and exponents → base = a, exponents = 4 and 3",
+              "Step 2: Multiply the exponents → 4 × 3 = 12",
+              "Step 3: Simplified expression → a<sup>12</sup>",
+            ],
+            explanation: [
+              "We are raising a to the power of 4, and then raising the result to the power of 3.",
+              "The exponents are 4 and 3.",
+              "The result is a raised to the power of 12.",
+            ],
+          },
+          {
+            problem: "Simplify (b<sup>5</sup>)<sup>2</sup>",
+            steps: [
+              "Step 1: Identify the base and exponents → base = b, exponents = 5 and 2",
+              "Step 2: Multiply the exponents → 5 × 2 = 10",
+              "Step 3: Simplified expression → b<sup>10</sup>",
+            ],
+            explanation: [
+              "We are raising b to the power of 5, and then raising the result to the power of 2.",
+              "The exponents are 5 and 2.",
+              "The result is b raised to the power of 10.",
+            ],
+          },
+          {
+            problem: "Simplify (z<sup>6</sup>)<sup>3</sup>",
+            steps: [
+              "Step 1: Identify the base and exponents → base = z, exponents = 6 and 3",
+              "Step 2: Multiply the exponents → 6 × 3 = 18",
+              "Step 3: Simplified expression → z<sup>18</sup>",
+            ],
+            explanation: [
+              "We are raising z to the power of 6, and then raising the result to the power of 3.",
+              "The exponents are 6 and 3.",
+              "The result is z raised to the power of 18.",
+            ],
+          },
+        ];
+
+        function renderExample() {
+          const example = examples[currentExampleIndex];
+          const steps = example.steps;
+          const explanation = example.explanation;
+          const problem = example.problem;
+
+          exampleContainer.innerHTML = `
+            <div class="problem">${problem}</div>
+            <div class="example">
+              <div class="steps">
+                <ul>
+                  ${steps.map((step) => `<li>${step}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="explanation">
+                ${explanation.map((exp) => `<div>${exp}</div>`).join("")}
+              </div>
+            </div>
+          `;
+          MathJax.Hub.Queue(["Typeset", MathJax.Hub, exampleContainer]);
+        }
+
+        nextButton.addEventListener("click", () => {
+          currentExampleIndex = (currentExampleIndex + 1) % examples.length;
+          renderExample();
+        });
+
+        renderExample();
+      });
+    </script>
+  </body>
+</html>

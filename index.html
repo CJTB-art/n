@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exponent Game</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="theme-color" content="#4CAF50" />
+  </head>
+  <body>
+    <!-- HOME SCREEN -->
+    <section id="home" class="screen active fade-in">
+      <div class="center-box">
+        <h1>Exponent Game</h1>
+        <p class="subtitle">Practice and Master the Laws of Exponents</p>
+        <div class="buttons">
+          <button class="secondary" id="lesson-btn">Lessons</button>
+          <button class="primary" onclick="window.location.href='level1.html'">
+            Level 1
+          </button>
+          <button
+            class="secondary"
+            onclick="window.location.href='level2.html'"
+          >
+            Level 2
+          </button>
+          <button
+            class="secondary"
+            onclick="window.location.href='level3.html'"
+          >
+            Level 3
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- LESSON MENU -->
+    <section id="lesson-menu" class="screen fade-in">
+      <div class="center-box">
+        <h1>📘 Lesson Mode</h1>
+        <p>Select your learning path:</p>
+        <div class="buttons">
+          <button class="primary" id="review-btn">
+            Review: Law Involving Positive Exponents
+          </button>
+          <button class="primary" id="new-topic-btn">
+            New Topic: Zero & Negative Exponents
+          </button>
+        </div>
+        <button class="back-btn">← Home</button>
+      </div>
+    </section>
+
+    <script>
+      document.getElementById("review-btn").addEventListener("click", () => {
+        window.location.href = "review.html"; // Navigate to Review page
+      });
+
+      document.getElementById("new-topic-btn").addEventListener("click", () => {
+        window.location.href = "new-topic.html"; // Navigate to New Topic page
+      });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

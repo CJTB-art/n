@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quotient Rule - Exponent Laws</title>
+    <script
+      type="text/javascript"
+      async
+      src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"
+    ></script>
+    <style>
+      /* Base styles */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #a8edea, #fed6e3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+        flex-direction: column;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: -10px;
+        color: #1976d2;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .example-box {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        background-color: var(--card-bg);
+        padding: 20px;
+        padding-top: 0px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.6s ease;
+        width: 80%;
+        max-width: 800px;
+      }
+
+      .discussion {
+        font-size: 1.1rem;
+        color: #444;
+      }
+
+      .discussion h2 {
+        font-size: 1.5rem;
+        color: #1976d2;
+      }
+
+      /* White box background for problem, steps, and explanation */
+      .problem {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: -30px;
+      }
+
+      .steps {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .explanation {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .problem {
+        font-size: 1.6rem;
+        font-weight: bold;
+        text-align: center;
+        color: #0073e6;
+      }
+
+      /* Layout for the example steps and explanation */
+      .example {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2-column layout */
+        gap: 20px;
+        position: relative;
+      }
+
+      .steps li {
+        margin-bottom: 12px;
+        font-weight: 500;
+      }
+
+      .explanation div {
+        margin-bottom: 18px;
+      }
+
+      /* Button styles */
+      .next-btn {
+        background-color: white; /* Set button background to white */
+        color: #1976d2; /* Blue text */
+        padding: 12px 30px;
+        border: 2px solid #1976d2; /* Blue border */
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        text-align: center;
+        white-space: nowrap;
+        width: auto;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        align-self: center;
+      }
+
+      .next-btn:hover {
+        background-color: #1976d2; /* Blue background on hover */
+        color: white; /* White text on hover */
+        transform: scale(1.05);
+      }
+
+      .back-btn {
+        background-color: #ffffff; /* Light gray background */
+        color: #333; /* Dark text color */
+        padding: 12px 30px;
+        border: 2px solid #7d7d7d; /* Light gray border */
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        margin-top: -20px;
+        width: 11pc;
+        transition: background-color 0.3s ease, transform 0.3s ease,
+          border-color 0.3s ease;
+        align-self: center;
+      }
+
+      .back-btn:hover {
+        background-color: #ddd; /* Darker gray on hover */
+        border-color: #706f6f; /* Darker border color on hover */
+        transform: scale(1.05);
+      }
+
+      /* Fade-in animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInStep {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Quotient Rule: Simplifying Exponent Expressions</h1>
+    </header>
+
+    <section class="example-box">
+      <!-- Discussion Section -->
+      <div class="discussion">
+        <h2>Quotient Rule</h2>
+        <p>
+          The Quotient Rule of exponents states that when dividing powers with
+          the same base, you subtract the exponents:
+          <span>\(\frac{a^m}{b^m} = \left(\frac{a}{b}\right)^m\)</span>.
+        </p>
+      </div>
+
+      <!-- Example Section -->
+      <div id="example-container">
+        <!-- One example will be displayed at a time -->
+        <div class="problem">Simplify \(\frac{x^4}{y^4}\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>
+              Step 2: Apply the exponent to both the numerator and denominator.
+            </li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are dividing \(x^4\) by \(y^4\).
+            </div>
+            <div>
+              <strong>Exponent:</strong> The exponent of 4 is applied to both
+              \(x\) and \(y\).
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              <span>\(\left(\frac{x}{y}\right)^4\)</span>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Second Example -->
+        <div class="problem">Simplify \(\frac{a^6}{b^2}\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>
+              Step 2: Apply the exponent to both the numerator and denominator.
+            </li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are dividing \(a^6\) by \(b^2\).
+            </div>
+            <div>
+              <strong>Exponent:</strong> The exponent of 6 is applied to \(a\),
+              and 2 to \(b\).
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              <span>\(\frac{a^6}{b^2}\)</span>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Third Example -->
+        <div class="problem">Simplify \(\frac{x^7}{x^3}\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>Step 2: Apply the quotient rule (subtract exponents).</li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are dividing \(x^7\) by \(x^3\).
+            </div>
+            <div>
+              <strong>Exponent:</strong> Subtract the exponents: \(7 - 3 = 4\).
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              <span>x<sup>4</sup></span
+              >.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fourth Example -->
+        <div class="problem">Simplify \(\frac{z^5}{z^2}\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>Step 2: Apply the quotient rule (subtract exponents).</li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are dividing \(z^5\) by \(z^2\).
+            </div>
+            <div>
+              <strong>Exponent:</strong> Subtract the exponents: \(5 - 2 = 3\).
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              <span>z<sup>3</sup></span
+              >.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fifth Example -->
+        <div class="problem">Simplify \(\frac{y^8}{y^3}\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>Step 2: Apply the quotient rule (subtract exponents).</li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are dividing \(y^8\) by \(y^3\).
+            </div>
+            <div>
+              <strong>Exponent:</strong> Subtract the exponents: \(8 - 3 = 5\).
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              <span>y<sup>5</sup></span
+              >.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <button id="next-example" class="next-btn">Next Example</button>
+      <button
+        id="back-button"
+        class="back-btn"
+        onclick="window.location.href='review.html'"
+      >
+        Back to Review
+      </button>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const nextButton = document.getElementById("next-example");
+        const exampleContainer = document.getElementById("example-container");
+
+        let currentExampleIndex = 0;
+
+        // Example data (5 examples)
+        const examples = [
+          {
+            problem: "Simplify \\(\\frac{x^4}{y^4}\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = x and y, exponent = 4",
+              "Step 2: Apply the exponent to both the numerator and denominator → (x/y)<sup>4</sup>",
+              "Step 3: Simplified expression → (x/y)<sup>4</sup>",
+            ],
+            explanation: [
+              "We are dividing x<sup>4</sup> by y<sup>4</sup>.",
+              "The exponent of 4 is applied to both x and y.",
+              "The result is (x/y)<sup>4</sup>.",
+            ],
+          },
+          {
+            problem: "Simplify \\(\\frac{a^6}{b^2}\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = a, exponent = 6, base = b, exponent = 2",
+              "Step 2: Apply the exponent to both the numerator and denominator → a<sup>6</sup>/b<sup>2</sup>",
+              "Step 3: Simplified expression → a<sup>6</sup>/b<sup>2</sup>",
+            ],
+            explanation: [
+              "We are dividing a<sup>6</sup> by b<sup>2</sup>.",
+              "The exponent of 6 is applied to a and 2 to b.",
+              "The result is a<sup>6</sup>/b<sup>2</sup>.",
+            ],
+          },
+          {
+            problem: "Simplify \\(\\frac{x^7}{x^3}\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = x, exponents = 7 and 3",
+              "Step 2: Apply the quotient rule → (x<sup>7</sup>/<sup>x</sup><sup>3</sup>)",
+              "Step 3: Simplified expression → x<sup>4</sup>",
+            ],
+            explanation: [
+              "We are dividing x<sup>7</sup> by x<sup>3</sup>.",
+              "We subtract the exponents: 7 - 3 = 4.",
+              "The result is x<sup>4</sup>.",
+            ],
+          },
+          {
+            problem: "Simplify \\(\\frac{z^5}{z^2}\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = z, exponents = 5 and 2",
+              "Step 2: Apply the quotient rule → (z<sup>5</sup>/z<sup>2</sup>)",
+              "Step 3: Simplified expression → z<sup>3</sup>",
+            ],
+            explanation: [
+              "We are dividing z<sup>5</sup> by z<sup>2</sup>.",
+              "We subtract the exponents: 5 - 2 = 3.",
+              "The result is z<sup>3</sup>.",
+            ],
+          },
+          {
+            problem: "Simplify \\(\\frac{y^8}{y^3}\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = y, exponents = 8 and 3",
+              "Step 2: Apply the quotient rule → (y<sup>8</sup>/y<sup>3</sup>)",
+              "Step 3: Simplified expression → y<sup>5</sup>",
+            ],
+            explanation: [
+              "We are dividing y<sup>8</sup> by y<sup>3</sup>.",
+              "We subtract the exponents: 8 - 3 = 5.",
+              "The result is y<sup>5</sup>.",
+            ],
+          },
+        ];
+
+        function renderExample() {
+          const example = examples[currentExampleIndex];
+          const steps = example.steps;
+          const explanation = example.explanation;
+          const problem = example.problem;
+
+          // Clear previous example
+          exampleContainer.innerHTML = `
+            <div class="problem">${problem}</div>
+            <div class="example">
+              <ul class="steps">
+                ${steps.map((step) => `<li>${step}</li>`).join("")}
+              </ul>
+              <div class="explanation">
+                ${explanation.map((exp) => `<div>${exp}</div>`).join("")}
+              </div>
+            </div>
+          `;
+          MathJax.Hub.Queue(["Typeset", MathJax.Hub, exampleContainer]);
+        }
+
+        nextButton.addEventListener("click", () => {
+          currentExampleIndex = (currentExampleIndex + 1) % examples.length;
+          renderExample();
+        });
+
+        // Initialize the first example
+        renderExample();
+      });
+    </script>
+  </body>
+</html>

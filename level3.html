@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exponent Game - Level 3</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="theme-color" content="#4CAF50" />
+    <script
+      type="text/javascript"
+      async
+      src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"
+    ></script>
+  </head>
+  <body>
+    <!-- HOME SCREEN -->
+    <section id="home" class="screen active fade-in">
+      <div class="center-box">
+        <h1>Exponent Game</h1>
+        <p class="subtitle">Level 3 – Mixed Laws Challenge</p>
+        <div class="buttons">
+          <button class="secondary" id="lesson-btn">Lessons</button>
+          <button class="primary" id="start-game-btn">▶ Start Game</button>
+          <button class="secondary" id="history-btn">History</button>
+          <button class="secondary" onclick="window.location.href='index.html'">
+            Back
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSON MENU -->
+    <section id="lesson-menu" class="screen fade-in">
+      <div class="center-box">
+        <h1>📘 Lesson Mode</h1>
+        <p>Select your learning path:</p>
+        <div class="buttons">
+          <button class="primary" id="review-btn">
+            Review: Mixed Exponent Laws
+          </button>
+        </div>
+        <button class="back-btn">← Home</button>
+      </div>
+    </section>
+
+    <script>
+      document.getElementById("review-btn").addEventListener("click", () => {
+        window.location.href = "review3.html";
+      });
+    </script>
+
+    <!-- GAME SCREEN -->
+    <section id="level3-screen" class="screen fade-in">
+      <div class="center-box">
+        <div class="game-header">
+          <div class="health-bar-container">
+            <div id="health-bar"></div>
+          </div>
+          <span id="health-text">Progress: 0 / 30</span>
+          <p id="rank-text"></p>
+        </div>
+
+        <h2 id="phase-title">Identify All Applicable Laws</h2>
+        <p id="instructions">
+          Select all the laws that apply to simplify this expression:
+        </p>
+
+        <div id="problem-container">
+          <h3 id="problem">$$ (a^2 b^3)^2 \div a^3 $$</h3>
+        </div>
+
+        <div id="choices-container"></div>
+        <p id="feedback"></p>
+
+        <button id="submit-btn" class="primary hidden">Submit Choices</button>
+        <button id="next-btn" class="primary hidden">Next ▶</button>
+        <button class="back-btn">← Home</button>
+      </div>
+    </section>
+
+    <!-- HISTORY SCREEN -->
+    <section id="history-screen" class="screen fade-in">
+      <div class="center-box">
+        <h1>📜 Game History</h1>
+        <ul id="history-list"></ul>
+        <button id="clear-history" class="danger">🗑 Clear History</button>
+        <button class="back-btn">← Home</button>
+      </div>
+    </section>
+
+    <script src="level3.js"></script>
+  </body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Rule - Exponent Laws</title>
+    <script
+      type="text/javascript"
+      async
+      src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"
+    ></script>
+    <style>
+      /* === RESET === */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #1976d2;
+        --primary-light: #42a5f5;
+        --accent: #66bb6a;
+        --danger: #ef5350;
+        --text: #1a1a1a;
+        --bg: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+        --card-bg: #ffffff;
+        --radius: 16px;
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        --transition: 0.3s ease;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #a8edea, #fed6e3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: -10px;
+        color: #1976d2;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .example-box {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        background-color: var(--card-bg);
+        padding: 20px;
+        padding-top: 0px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.6s ease;
+        width: 80%;
+        max-width: 800px;
+      }
+
+      .discussion {
+        font-size: 1.1rem;
+        color: #444;
+      }
+
+      .discussion h2 {
+        font-size: 1.5rem;
+        color: #1976d2;
+      }
+
+      /* White box background for problem, steps, and explanation */
+      .problem {
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        margin-top: -30px;
+      }
+
+      .steps {
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .explanation {
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .problem {
+        font-size: 1.6rem;
+        font-weight: bold;
+        text-align: center;
+        color: #0073e6;
+      }
+
+      /* Layout for the example steps and explanation */
+      .example {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        position: relative;
+      }
+
+      .steps li {
+        margin-bottom: 12px;
+        font-weight: 500;
+      }
+
+      .explanation div {
+        margin-bottom: 28px;
+        margin-top: 15px;
+      }
+
+      /* Button styles */
+      .next-btn {
+        background-color: white;
+        color: #1976d2;
+        padding: 12px 30px;
+        border: 2px solid #1976d2;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        text-align: center;
+        white-space: nowrap;
+        width: auto;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        align-self: center;
+      }
+
+      .next-btn:hover {
+        background-color: #1976d2;
+        color: white;
+        transform: scale(1.05);
+      }
+
+      .back-btn {
+        background-color: #ffffff;
+        color: #333;
+        padding: 12px 30px;
+        border: 2px solid #7d7d7d;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        margin-top: -20px;
+        width: 11pc;
+        transition: background-color 0.3s ease, transform 0.3s ease,
+          border-color 0.3s ease;
+        align-self: center;
+      }
+
+      .back-btn:hover {
+        background-color: #ddd;
+        border-color: #706f6f;
+        transform: scale(1.05);
+      }
+
+      /* Fade-in animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInStep {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Mobile Devices (Width <= 600px) */
+      @media (max-width: 600px) {
+        body {
+          padding: 0;
+          margin: 0;
+        }
+
+        header h1 {
+          font-size: 2rem; /* Make it smaller on mobile */
+        }
+
+        .example-box {
+          width: 95%;
+          padding: 10px;
+        }
+
+        .discussion h2 {
+          font-size: 1.4rem;
+        }
+
+        .problem {
+          font-size: 1.3rem;
+        }
+
+        .steps li {
+          font-size: 1rem;
+        }
+
+        .explanation div {
+          font-size: 1rem;
+        }
+
+        .next-btn,
+        .back-btn {
+          font-size: 1rem;
+          padding: 12px 25px;
+          width: 100%; /* Full width on mobile */
+        }
+      }
+
+      /* Tablets and small screens (Width between 601px and 1024px) */
+      @media (min-width: 601px) and (max-width: 1024px) {
+        .example-box {
+          width: 80%;
+        }
+
+        .discussion h2 {
+          font-size: 1.5rem;
+        }
+
+        .problem {
+          font-size: 1.4rem;
+        }
+
+        .steps li {
+          font-size: 1.1rem;
+        }
+
+        .explanation div {
+          font-size: 1.1rem;
+        }
+      }
+
+      /* Larger Screens (Width >= 1025px) */
+      @media (min-width: 1025px) {
+        .example-box {
+          width: 80%;
+        }
+
+        .discussion h2 {
+          font-size: 1.6rem;
+        }
+
+        .problem {
+          font-size: 1.6rem;
+        }
+
+        .steps li {
+          font-size: 1.2rem;
+        }
+
+        .explanation div {
+          font-size: 1.2rem;
+        }
+
+        .next-btn,
+        .back-btn {
+          font-size: 1.2rem;
+          padding: 14px 30px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="example-box">
+      <!-- Discussion Section -->
+      <div class="discussion">
+        <h2>Product Rule</h2>
+        <p>
+          The Product Rule of exponents states that when you multiply powers
+          with the same base, you add their exponents:
+          <span>\({a^m}\cdot {a^n}\) = \({a^{m+n}}\)</span>.
+        </p>
+      </div>
+
+      <!-- Example Section -->
+      <div id="example-container">
+        <!-- One example will be displayed at a time -->
+        <div class="problem">Simplify x<sup>3</sup> × x<sup>5</sup></div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base.</li>
+            <li>Step 2: Add the exponents.</li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are multiplying <span>x</span> raised to
+              powers.
+            </div>
+            <div>
+              <strong>Exponents:</strong> We have exponents <span>3</span> and
+              <span>5</span>.<br />
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              <span>x<sup>8</sup></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <button id="next-example" class="next-btn">Next Example</button>
+      <button
+        id="back-button"
+        class="back-btn"
+        onclick="window.location.href='review.html'"
+      >
+        Back to Review
+      </button>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const nextButton = document.getElementById("next-example");
+        const exampleContainer = document.getElementById("example-container");
+
+        let currentExampleIndex = 0;
+
+        // Example data (5 examples)
+        const examples = [
+          {
+            problem: "Simplify \\({x^3}\\cdot{x^5}\\)",
+            steps: [
+              "Step 1: Write the given expression",
+              "Step 2: Identify the rule to use",
+              "Step 3: Apply the product rule",
+              "Step 4: Simplify the exponent",
+            ],
+            explanation: [
+              "→ \\({x^3}\\cdot{x^5}\\)",
+              "→ \\({x^a}\\cdot{x^b}\\) = \\(x^{a+b}\\)",
+              "→ \\(x^{3+5}\\)",
+              "→ \\({x^8}\\)",
+            ],
+          },
+          {
+            problem: "Simplify \\({y^2}\\cdot{y^4}\\)",
+            steps: [
+              "Step 1: Write the given expression",
+              "Step 2: Identify the rule to use",
+              "Step 3: Apply the product rule",
+              "Step 4: Simplify the exponent",
+            ],
+            explanation: [
+              "→ \\({y^2}\\cdot{y^4}\\)",
+              "→ \\({y^a}\\cdot{y^b}\\) = \\(y^{a+b}\\)",
+              "→ \\(y^{2+4}\\)",
+              "→ \\({y^6}\\)",
+            ],
+          },
+          {
+            problem: "Simplify \\({z}\\cdot{z^3}\\)",
+            steps: [
+              "Step 1: Write the given expression",
+              "Step 2: Identify the rule to use",
+              "Step 3: Apply the product rule",
+              "Step 4: Simplify the exponent",
+            ],
+            explanation: [
+              "→ \\({z^1}\\cdot{z^3}\\)",
+              "→ \\({z^a}\\cdot{z^b}\\) = \\(z^{a+b}\\)",
+              "→ \\(z^{1+3}\\)",
+              "→ \\({z^4}\\)",
+            ],
+          },
+          {
+            problem: "Simplify \\({c}\\cdot{c}\\)",
+            steps: [
+              "Step 1: Write the given expression",
+              "Step 2: Identify the rule to use",
+              "Step 3: Apply the product rule",
+              "Step 4: Simplify the exponent",
+            ],
+            explanation: [
+              "→ \\({c^1}\\cdot{c^1}\\)",
+              "→ \\({c^a}\\cdot{c^b}\\) = \\(c^{a+b}\\)",
+              "→ \\(c^{1+1}\\)",
+              "→ \\({c^2}\\)",
+            ],
+          },
+          {
+            problem: "Simplify \\({d^6}\\cdot{c}\\)",
+            steps: [
+              "Step 1: Write the given expression",
+              "Step 2: Identify the rule to use",
+              "Step 4: Simplify",
+            ],
+            explanation: [
+              "→ \\({d^6}\\cdot{c^1}\\)",
+              "→ \\({d^a}\\cdot{c^b}\\) = \\({d^a}{c^b}\\)",
+              "→ \\({d^6}{c}\\)",
+            ],
+          },
+        ];
+
+        function renderExample() {
+          const example = examples[currentExampleIndex];
+          const steps = example.steps;
+          const explanation = example.explanation;
+          const problem = example.problem;
+
+          exampleContainer.innerHTML = `
+            <div class="problem">${problem}</div>
+            <div class="example">
+              <div class="steps">
+                <ul>
+                  ${steps.map((step) => `<li>${step}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="explanation">
+                ${explanation.map((exp) => `<div>${exp}</div>`).join("")}
+              </div>
+            </div>
+          `;
+          MathJax.Hub.Queue(["Typeset", MathJax.Hub, exampleContainer]);
+        }
+
+        nextButton.addEventListener("click", () => {
+          currentExampleIndex = (currentExampleIndex + 1) % examples.length;
+          renderExample();
+        });
+
+        renderExample();
+      });
+    </script>
+  </body>
+</html>

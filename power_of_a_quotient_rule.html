@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Power of a Quotient Rule - Exponent Laws</title>
+    <script
+      type="text/javascript"
+      async
+      src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"
+    ></script>
+    <style>
+      /* Base styles */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #a8edea, #fed6e3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+        flex-direction: column;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: -10px;
+        color: #1976d2;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .example-box {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        background-color: var(--card-bg);
+        padding: 20px;
+        padding-top: 0px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.6s ease;
+        width: 80%;
+        max-width: 800px;
+      }
+
+      .discussion {
+        font-size: 1.1rem;
+        color: #444;
+      }
+
+      .discussion h2 {
+        font-size: 1.5rem;
+        color: #1976d2;
+      }
+
+      /* White box background for problem, steps, and explanation */
+      .problem {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: -30px;
+      }
+
+      .steps {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .explanation {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .problem {
+        font-size: 1.6rem;
+        font-weight: bold;
+        text-align: center;
+        color: #0073e6;
+      }
+
+      /* Layout for the example steps and explanation */
+      .example {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2-column layout */
+        gap: 20px;
+        position: relative;
+      }
+
+      .steps li {
+        margin-bottom: 12px;
+        font-weight: 500;
+      }
+
+      .explanation div {
+        margin-bottom: 18px;
+      }
+
+      /* Button styles */
+      .next-btn {
+        background-color: white; /* Set button background to white */
+        color: #1976d2; /* Blue text */
+        padding: 12px 30px;
+        border: 2px solid #1976d2; /* Blue border */
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        text-align: center;
+        white-space: nowrap;
+        width: auto;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        align-self: center;
+      }
+
+      .next-btn:hover {
+        background-color: #1976d2; /* Blue background on hover */
+        color: white; /* White text on hover */
+        transform: scale(1.05);
+      }
+
+      .back-btn {
+        background-color: #ffffff; /* Light gray background */
+        color: #333; /* Dark text color */
+        padding: 12px 30px;
+        border: 2px solid #7d7d7d; /* Light gray border */
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        margin-top: -20px;
+        width: 11pc;
+        transition: background-color 0.3s ease, transform 0.3s ease,
+          border-color 0.3s ease;
+        align-self: center;
+      }
+
+      .back-btn:hover {
+        background-color: #ddd; /* Darker gray on hover */
+        border-color: #706f6f; /* Darker border color on hover */
+        transform: scale(1.05);
+      }
+
+      /* Fade-in animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInStep {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Power of a Quotient Rule: Simplifying Exponent Expressions</h1>
+    </header>
+
+    <section class="example-box">
+      <!-- Discussion Section -->
+      <div class="discussion">
+        <h2>Power of a Quotient Rule</h2>
+        <p>
+          The Power of a Quotient Rule states that when raising a quotient to a
+          power, you apply the exponent to both the numerator and the
+          denominator:
+          <span>\(\left( \frac{a}{b} \right)^n = \frac{a^n}{b^n}\)</span>.
+        </p>
+      </div>
+
+      <!-- Example Section -->
+      <div id="example-container">
+        <!-- Example 1 -->
+        <div class="problem">Simplify \(\left( \frac{x}{y} \right)^3\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>
+              Step 2: Apply the exponent to both the numerator and denominator.
+            </li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are raising \(\frac{x}{y}\) to the power
+              of 3.
+            </div>
+            <div>
+              <strong>Exponent:</strong> Apply the exponent of 3 to both the
+              numerator and denominator.
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              \(\frac{x^3}{y^3}\).
+            </div>
+          </div>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="problem">Simplify \(\left( \frac{a}{b} \right)^2\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>
+              Step 2: Apply the exponent to both the numerator and denominator.
+            </li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are raising \(\frac{a}{b}\) to the power
+              of 2.
+            </div>
+            <div>
+              <strong>Exponent:</strong> Apply the exponent of 2 to both the
+              numerator and denominator.
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              \(\frac{a^2}{b^2}\).
+            </div>
+          </div>
+        </div>
+
+        <!-- Example 3 -->
+        <div class="problem">Simplify \(\left( \frac{x^2}{y^2} \right)^4\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>
+              Step 2: Apply the exponent to both the numerator and denominator.
+            </li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are raising \(\frac{x^2}{y^2}\) to the
+              power of 4.
+            </div>
+            <div>
+              <strong>Exponent:</strong> Apply the exponent of 4 to both the
+              numerator and denominator.
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              \(\frac{x^8}{y^8}\).
+            </div>
+          </div>
+        </div>
+
+        <!-- Example 4 -->
+        <div class="problem">Simplify \(\left( \frac{z}{w} \right)^5\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>
+              Step 2: Apply the exponent to both the numerator and denominator.
+            </li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are raising \(\frac{z}{w}\) to the power
+              of 5.
+            </div>
+            <div>
+              <strong>Exponent:</strong> Apply the exponent of 5 to both the
+              numerator and denominator.
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              \(\frac{z^5}{w^5}\).
+            </div>
+          </div>
+        </div>
+
+        <!-- Example 5 -->
+        <div class="problem">Simplify \(\left( \frac{m}{n} \right)^3\)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Identify the base and exponent.</li>
+            <li>
+              Step 2: Apply the exponent to both the numerator and denominator.
+            </li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> We are raising \(\frac{m}{n}\) to the power
+              of 3.
+            </div>
+            <div>
+              <strong>Exponent:</strong> Apply the exponent of 3 to both the
+              numerator and denominator.
+            </div>
+            <div>
+              <strong>Simplified Expression:</strong> The result is
+              \(\frac{m^3}{n^3}\).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <button id="next-example" class="next-btn">Next Example</button>
+      <button
+        id="back-button"
+        class="back-btn"
+        onclick="window.location.href='review.html'"
+      >
+        Back to Review
+      </button>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const nextButton = document.getElementById("next-example");
+        const exampleContainer = document.getElementById("example-container");
+
+        let currentExampleIndex = 0;
+
+        // Example data (5 examples)
+        const examples = [
+          {
+            problem: "\\(\\left( \\frac{x}{y} \\right)^3\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = x and y, exponent = 3",
+              "Step 2: Apply the exponent to both the numerator and denominator → (x<sup>3</sup>)/(y<sup>3</sup>)",
+              "Step 3: Simplified expression → (x<sup>3</sup>)/(y<sup>3</sup>)",
+            ],
+            explanation: [
+              "We are raising (x/y) to the power of 3.",
+              "The exponent of 3 is applied to both x and y.",
+              "The result is (x<sup>3</sup>)/(y<sup>3</sup>).",
+            ],
+          },
+          {
+            problem: "\\(\\left( \\frac{a}{b} \\right)^2\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = a, exponent = 2",
+              "Step 2: Apply the exponent to both the numerator and denominator → a<sup>2</sup>/b<sup>2</sup>",
+              "Step 3: Simplified expression → a<sup>2</sup>/b<sup>2</sup>",
+            ],
+            explanation: [
+              "We are raising (a/b) to the power of 2.",
+              "The exponent of 2 is applied to both a and b.",
+              "The result is a<sup>2</sup>/b<sup>2</sup>.",
+            ],
+          },
+          {
+            problem: "\\(\\left( \\frac{x^2}{y^2} \\right)^4\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = x and y, exponent = 4",
+              "Step 2: Apply the exponent to both the numerator and denominator → x<sup>8</sup>/y<sup>8</sup>",
+              "Step 3: Simplified expression → x<sup>8</sup>/y<sup>8</sup>",
+            ],
+            explanation: [
+              "We are raising (x<sup>2</sup>/y<sup>2</sup>) to the power of 4.",
+              "The exponent of 4 is applied to both x<sup>2</sup> and y<sup>2</sup>.",
+              "The result is x<sup>8</sup>/y<sup>8</sup>.",
+            ],
+          },
+          {
+            problem: "\\(\\left( \\frac{z}{w} \\right)^5\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = z and w, exponent = 5",
+              "Step 2: Apply the exponent to both the numerator and denominator → z<sup>5</sup>/w<sup>5</sup>",
+              "Step 3: Simplified expression → z<sup>5</sup>/w<sup>5</sup>",
+            ],
+            explanation: [
+              "We are raising (z/w) to the power of 5.",
+              "The exponent of 5 is applied to both z and w.",
+              "The result is z<sup>5</sup>/w<sup>5</sup>.",
+            ],
+          },
+          {
+            problem: "\\(\\left( \\frac{m}{n} \\right)^3\\)",
+            steps: [
+              "Step 1: Identify the base and exponent → base = m and n, exponent = 3",
+              "Step 2: Apply the exponent to both the numerator and denominator → m<sup>3</sup>/n<sup>3</sup>",
+              "Step 3: Simplified expression → m<sup>3</sup>/n<sup>3</sup>",
+            ],
+            explanation: [
+              "We are raising (m/n) to the power of 3.",
+              "The exponent of 3 is applied to both m and n.",
+              "The result is m<sup>3</sup>/n<sup>3</sup>.",
+            ],
+          },
+        ];
+
+        function renderExample() {
+          const example = examples[currentExampleIndex];
+          const steps = example.steps;
+          const explanation = example.explanation;
+          const problem = example.problem;
+
+          // Clear previous example
+          exampleContainer.innerHTML = `
+            <div class="problem">${problem}</div>
+            <div class="example">
+              <ul class="steps">
+                ${steps.map((step) => `<li>${step}</li>`).join("")}
+              </ul>
+              <div class="explanation">
+                ${explanation.map((exp) => `<div>${exp}</div>`).join("")}
+              </div>
+            </div>
+          `;
+          MathJax.Hub.Queue(["Typeset", MathJax.Hub, exampleContainer]);
+        }
+
+        nextButton.addEventListener("click", () => {
+          currentExampleIndex = (currentExampleIndex + 1) % examples.length;
+          renderExample();
+        });
+
+        // Initialize the first example
+        renderExample();
+      });
+    </script>
+  </body>
+</html>

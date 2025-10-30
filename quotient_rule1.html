@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quotient Rule - Exponent Laws (Negative and Zero Exponents)</title>
+    <script
+      type="text/javascript"
+      async
+      src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"
+    ></script>
+    <style>
+      /* Base styles */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #a8edea, #fed6e3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+        flex-direction: column;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: -10px;
+        color: #1976d2;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .example-box {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        background-color: var(--card-bg);
+        padding: 20px;
+        padding-top: 0px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.6s ease;
+        width: 80%;
+        max-width: 800px;
+      }
+
+      .discussion {
+        font-size: 1.1rem;
+        color: #444;
+      }
+
+      .discussion h2 {
+        font-size: 1.5rem;
+        color: #1976d2;
+      }
+
+      /* White box background for problem, steps, and explanation */
+      .problem {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: -30px;
+      }
+
+      .steps {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .explanation {
+        background-color: white; /* White background */
+        padding: 20px;
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        margin-bottom: 20px;
+        margin-top: 5px;
+      }
+
+      .problem {
+        font-size: 1.6rem;
+        font-weight: bold;
+        text-align: center;
+        color: #0073e6;
+      }
+
+      /* Layout for the example steps and explanation */
+      .example {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2-column layout */
+        gap: 20px;
+        position: relative;
+      }
+
+      .steps li {
+        margin-bottom: 12px;
+        font-weight: 500;
+      }
+
+      .explanation div {
+        margin-bottom: 18px;
+      }
+
+      /* Button styles */
+      .next-btn {
+        background-color: white; /* Set button background to white */
+        color: #1976d2; /* Blue text */
+        padding: 12px 30px;
+        border: 2px solid #1976d2; /* Blue border */
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        text-align: center;
+        white-space: nowrap;
+        width: auto;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        align-self: center;
+      }
+
+      .next-btn:hover {
+        background-color: #1976d2; /* Blue background on hover */
+        color: white; /* White text on hover */
+        transform: scale(1.05);
+      }
+
+      .back-btn {
+        background-color: #ffffff; /* Light gray background */
+        color: #333; /* Dark text color */
+        padding: 12px 30px;
+        border: 2px solid #7d7d7d; /* Light gray border */
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        margin-top: -20px;
+        width: 11pc;
+        transition: background-color 0.3s ease, transform 0.3s ease,
+          border-color 0.3s ease;
+        align-self: center;
+      }
+
+      .back-btn:hover {
+        background-color: #ddd; /* Darker gray on hover */
+        border-color: #706f6f; /* Darker border color on hover */
+        transform: scale(1.05);
+      }
+
+      /* Fade-in animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInStep {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Quotient Rule: Exponent Expressions (Negative and Zero Exponents)</h1>
+    </header>
+
+    <section class="example-box">
+      <!-- Discussion Section -->
+      <div class="discussion">
+        <h2>Quotient Rule</h2>
+        <p>
+          The Quotient Rule states that:
+          <span>\( \frac{a^m}{a^n} = a^{m-n} \)</span>. When dividing powers
+          with the same base, subtract the exponent of the denominator from the
+          exponent of the numerator.
+        </p>
+      </div>
+
+      <!-- Example Section -->
+      <div id="example-container">
+        <!-- Example 1 -->
+        <div class="problem">Simplify \( \frac{x^0}{x^3} \)</div>
+        <div class="example">
+          <ul class="steps">
+            <li>Step 1: Apply the Quotient Rule.</li>
+            <li>
+              Step 2: Subtract the exponent of the denominator from the exponent
+              of the numerator.
+            </li>
+            <li>Step 3: Simplify the expression.</li>
+          </ul>
+          <div class="explanation">
+            <div>
+              <strong>Base:</strong> The base is \(x\) and the exponents are 0
+              and 3.
+            </div>
+            <div>
+              <strong>Result:</strong> \( \frac{x^0}{x^3} = x^{0-3} = x^{-3} \)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <button id="next-example" class="next-btn">Next Example</button>
+      <button
+        id="back-button"
+        class="back-btn"
+        onclick="window.location.href='new-topic.html'"
+      >
+        Back to Review
+      </button>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const nextButton = document.getElementById("next-example");
+        const exampleContainer = document.getElementById("example-container");
+
+        let currentExampleIndex = 0;
+
+        // Example data (5 examples)
+        const examples = [
+          {
+            problem: "Simplify \( \frac{x^0}{x^3} \)",
+            steps: [
+              "Step 1: Apply the Quotient Rule.",
+              "Step 2: Subtract the exponent of the denominator from the exponent of the numerator.",
+              "Step 3: Simplify the expression.",
+            ],
+            explanation: [
+              "The base is \(x\) and the exponents are 0 and 3.",
+              "Result: \( \frac{x^0}{x^3} = x^{0-3} = x^{-3} \)",
+            ],
+          },
+          {
+            problem: "Simplify \( \frac{y^{-2}}{y^5} \)",
+            steps: [
+              "Step 1: Apply the Quotient Rule.",
+              "Step 2: Subtract the exponent of the denominator from the exponent of the numerator.",
+              "Step 3: Simplify the expression.",
+            ],
+            explanation: [
+              "The base is \(y\) and the exponents are -2 and 5.",
+              "Result: \( \frac{y^{-2}}{y^5} = y^{-2-5} = y^{-7} \)",
+            ],
+          },
+          {
+            problem: "Simplify \( \frac{a^4}{a^0} \)",
+            steps: [
+              "Step 1: Apply the Quotient Rule.",
+              "Step 2: Subtract the exponent of the denominator from the exponent of the numerator.",
+              "Step 3: Simplify the expression.",
+            ],
+            explanation: [
+              "The base is \(a\) and the exponents are 4 and 0.",
+              "Result: \( \frac{a^4}{a^0} = a^{4-0} = a^4 \)",
+            ],
+          },
+          {
+            problem: "Simplify \( \frac{b^{-3}}{b^{-5}} \)",
+            steps: [
+              "Step 1: Apply the Quotient Rule.",
+              "Step 2: Subtract the exponent of the denominator from the exponent of the numerator.",
+              "Step 3: Simplify the expression.",
+            ],
+            explanation: [
+              "The base is \(b\) and the exponents are -3 and -5.",
+              "Result: \( \frac{b^{-3}}{b^{-5}} = b^{-3-(-5)} = b^{2} \)",
+            ],
+          },
+          {
+            problem: "Simplify \( \\frac{z^0}{z^{-4}} \)",
+            steps: [
+              "Step 1: Apply the Quotient Rule.",
+              "Step 2: Subtract the exponent of the denominator from the exponent of the numerator.",
+              "Step 3: Simplify the expression.",
+            ],
+            explanation: [
+              "The base is \(z\) and the exponents are 0 and -4.",
+              "Result: \( \frac{z^0}{z^{-4}} = z^{0-(-4)} = z^{4} \)",
+            ],
+          },
+        ];
+
+        function renderExample() {
+          const example = examples[currentExampleIndex];
+          const steps = example.steps;
+          const explanation = example.explanation;
+          const problem = example.problem;
+
+          // Clear previous example
+          exampleContainer.innerHTML = `
+            <div class="problem">${problem}</div>
+            <div class="example">
+              <ul class="steps">
+                ${steps.map((step) => `<li>${step}</li>`).join("")}
+              </ul>
+              <div class="explanation">
+                ${explanation.map((exp) => `<div>${exp}</div>`).join("")}
+              </div>
+            </div>
+          `;
+          MathJax.Hub.Queue(["Typeset", MathJax.Hub, exampleContainer]);
+        }
+
+        nextButton.addEventListener("click", () => {
+          currentExampleIndex = (currentExampleIndex + 1) % examples.length;
+          renderExample();
+        });
+
+        // Initialize the first example
+        renderExample();
+      });
+    </script>
+  </body>
+</html>

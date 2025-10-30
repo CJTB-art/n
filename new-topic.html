@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Styled Page</title>
+    <style>
+      /* === RESET === */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #800000; /* Maroon */
+        --primary-light: #b30000; /* Lighter Maroon */
+        --accent: #9e2a2f; /* Accent Color */
+        --danger: #d32f2f; /* Danger Red */
+        --text: #1a1a1a;
+        --bg: linear-gradient(135deg, #f2e0d9, #f4f1f1); /* Light background */
+        --card-bg: #ffffff; /* White background for cards */
+        --radius: 12px; /* Rounded corners */
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        --transition: 0.3s ease;
+      }
+
+      /* === GENERAL BODY STYLES === */
+      body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(-45deg, #f2e0d9, #f4f1f1);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        font-family: "Poppins", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      /* === HEADER STYLES === */
+      header {
+        background-color: #ffffff;
+        color: rgb(0, 0, 0);
+        padding: 20px;
+        text-align: center;
+        border-radius: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        width: 90%;
+        max-width: 700px;
+        margin-bottom: 10px;
+        margin-top: -50px;
+      }
+
+      h1 {
+        color: var(--primary);
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 2rem;
+      }
+
+      /* === BUTTON STYLES === */
+      button {
+        border-radius: var(--radius);
+        padding: 12px;
+        margin: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+        width: 80%; /* Ensures buttons take full width on mobile */
+      }
+
+      .primary {
+        background-color: white; /* Set button background to white */
+        color: var(--primary); /* Maroon text */
+        border: 2px solid var(--primary); /* Maroon border */
+      }
+
+      .primary:hover {
+        background-color: var(--primary); /* Maroon background on hover */
+        color: white; /* White text on hover */
+        transform: scale(1.05);
+      }
+
+      .back-btn {
+        background-color: #ffffff; /* Light gray background */
+        color: #333; /* Dark text color */
+        padding: 12px 30px;
+        border: 2px solid #7d7d7d; /* Light gray border */
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 20px;
+        margin-top: 37px;
+        transition: background-color 0.3s ease, transform 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .back-btn:hover {
+        background-color: #ddd; /* Darker gray on hover */
+        border-color: #706f6f; /* Darker border color on hover */
+        transform: scale(1.05);
+      }
+
+      /* === REVIEW OPTIONS SECTION === */
+      #review-options {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 20px;
+        gap: 15px;
+        width: 90%;
+        max-width: 700px;
+      }
+
+      #review-options button {
+        width: 80%;
+        font-size: 18px;
+      }
+
+      /* === BACK SECTION STYLES === */
+      #back-section {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      /* === RESPONSIVE STYLES === */
+
+      /* Mobile Devices (Width <= 768px) */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 1.8rem;
+        }
+
+        #review-options button {
+          width: 100%;
+          font-size: 16px;
+        }
+
+        button {
+          font-size: 1rem;
+          padding: 12px;
+        }
+      }
+
+      /* === ANIMATIONS === */
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>New Topic: Zero & Negative Exponents</h1>
+      <p>Select a rule to explore the examples and discussion:</p>
+    </header>
+
+    <!-- REVIEW LESSON BUTTONS -->
+    <section id="review-options">
+      <button
+        class="primary"
+        onclick="window.location.href='product_rule1.html'"
+      >
+        Product Rule
+      </button>
+      <button class="primary" onclick="window.location.href='power_rule1.html'">
+        Power Rule
+      </button>
+      <button
+        class="primary"
+        onclick="window.location.href='power_of_a_product_rule1.html'"
+      >
+        Power of a Product Rule
+      </button>
+      <button
+        class="primary"
+        onclick="window.location.href='quotient_rule1.html'"
+      >
+        Quotient Rule
+      </button>
+      <button
+        class="primary"
+        onclick="window.location.href='power_of_a_quotient_rule1.html'"
+      >
+        Power of a Quotient Rule
+      </button>
+    </section>
+
+    <!-- BACK BUTTON -->
+    <section id="back-section">
+      <button class="back-btn" onclick="window.location.href='level1.html'">
+        ← Back to Home
+      </button>
+    </section>
+  </body>
+</html>

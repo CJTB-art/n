@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exponent Game - Level 2</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="theme-color" content="#4CAF50" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+      async
+    ></script>
+  </head>
+  <body>
+    <!-- HOME SCREEN -->
+    <section id="home" class="screen active fade-in">
+      <div class="center-box">
+        <h1>Exponent Game</h1>
+        <p class="subtitle">Level 2 – Apply and Simplify Expressions</p>
+        <div class="buttons">
+          <button class="secondary" id="lesson-btn">Lessons</button>
+          <button class="primary" id="start-game-btn">▶ Start Game</button>
+          <button class="secondary" id="history-btn">History</button>
+          <button class="secondary" onclick="window.location.href='index.html'">
+            Back
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSON MENU -->
+    <section id="lesson-menu" class="screen fade-in">
+      <div class="center-box">
+        <h1>📘 Lesson Mode</h1>
+        <p>Select your learning path:</p>
+        <div class="buttons">
+          <button class="primary" id="review-btn">
+            Review: Laws Involving Positive Exponents
+          </button>
+          <button class="primary" id="new-topic-btn">
+            New Topic: Zero & Negative Exponents
+          </button>
+        </div>
+        <button class="back-btn">← Home</button>
+      </div>
+    </section>
+
+    <script>
+      document.getElementById("review-btn").addEventListener("click", () => {
+        window.location.href = "review.html"; // Navigate to Review page
+      });
+
+      document.getElementById("new-topic-btn").addEventListener("click", () => {
+        window.location.href = "new-topic.html"; // Navigate to New Topic page
+      });
+    </script>
+
+    <!-- GAME SCREEN -->
+    <section id="level2-screen" class="screen fade-in">
+      <div class="center-box">
+        <div class="game-header">
+          <div class="health-bar-container">
+            <div id="health-bar" style="width: 33.33%"></div>
+          </div>
+          <span id="health-text">Progress: 50 / 510</span>
+        </div>
+
+        <h2 id="phase-title"></h2>
+        <p id="instructions">Determine which law of exponents applies:</p>
+
+        <div id="problem-container">
+          <h3 id="problem">a<sup>3</sup> × a<sup>5</sup></h3>
+        </div>
+
+        <div id="choices-container"></div>
+        <p id="feedback"></p>
+
+        <button id="next-btn" class="primary hidden">Next ▶</button>
+        <button class="back-btn">← Home</button>
+      </div>
+    </section>
+
+    <!-- HISTORY SCREEN -->
+    <section id="history-screen" class="screen fade-in">
+      <div class="center-box">
+        <h1>📜 Game History</h1>
+        <ul id="history-list"></ul>
+        <button id="clear-history" class="danger">🗑 Clear History</button>
+        <button class="back-btn">← Home</button>
+      </div>
+    </section>
+
+    <!-- Level 3 unlock popup -->
+    <div id="level-up-popup" class="hidden">
+      <div class="popup-content">
+        <h2>🎉 Level 3 Unlocked!</h2>
+        <p>Congratulations! You reached 150 points.</p>
+        <button id="proceed-level3-btn" class="primary">▶ Go to Level 3</button>
+        <button id="close-popup-btn" class="secondary">Close</button>
+      </div>
+    </div>
+
+    <script src="level2.js"></script>
+  </body>
+</html>

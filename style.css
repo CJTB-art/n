@@ -1,0 +1,319 @@
+/* -------------------- BASE STYLES -------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+/* === VARIABLES === */
+:root {
+  --primary: #800000; /* maroon */
+  --danger: #b3261e;
+  --light-bg: #fafafa;
+  --shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  --radius: 14px;
+}
+
+body {
+  font-family: sans-serif;
+  position: relative;
+  overflow: hidden; /* prevent scrolling except for history */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: radial-gradient(
+    circle at center,
+    #e8e2de 0%,
+    #c9bfc0 60%,
+    #9f8e90 100%
+  );
+
+  /* BEAUTIFUL BACKGROUND */
+  background: radial-gradient(
+    circle at center,
+    #e8e2de 0%,
+    #c9bfc0 60%,
+    #9f8e90 100%
+  );
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(128, 0, 0, 0.03),
+      rgba(128, 0, 0, 0.03) 10px,
+      transparent 10px,
+      transparent 30px
+    ),
+    radial-gradient(circle at center, #e8e2de 0%, #c9bfc0 60%, #9f8e90 100%);
+  background-blend-mode: overlay;
+}
+body::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.2), transparent);
+  pointer-events: none;
+}
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1000px;
+  height: 120%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.screen {
+  display: none;
+  text-align: center;
+  width: 100%;
+  max-width: 480px;
+  padding: 30px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.screen.active {
+  display: block;
+}
+
+.center-box h1 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* === BUTTONS === */
+button {
+  cursor: pointer;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  margin: 6px;
+  font-size: 1rem;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.secondary {
+  background: #eee;
+  color: #333;
+}
+
+.danger {
+  background: var(--danger);
+  color: white;
+}
+
+.back-btn {
+  display: block;
+  margin: 20px auto 0;
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.back-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* === GAME UI === */
+.game-header {
+  margin-bottom: 20px;
+}
+
+.health-bar-container {
+  width: 100%;
+  height: 20px;
+  background: #ddd;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+#health-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+#health-text {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+#phase-title {
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+#problem-container {
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+#feedback {
+  font-weight: 600;
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+/* === CHOICES === */
+#choices-container button {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  background: #f2f2f2;
+  color: #333;
+}
+
+#choices-container button.selected {
+  background: var(--primary);
+  color: white;
+}
+
+/* === HISTORY SCREEN === */
+#history-screen {
+  display: none; /* by default hidden */
+  background: #fff;
+  border: 3px solid var(--primary);
+  max-height: 90vh; /* allow it to scroll if content exceeds this */
+  overflow-y: auto; /* vertical scroll only */
+  -webkit-overflow-scrolling: touch; /* smooth scroll on mobile */
+}
+
+#history-screen h1 {
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+#history-list {
+  list-style: none;
+  text-align: left;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  border-top: 2px solid var(--primary);
+  padding-top: 10px;
+}
+
+#history-list li {
+  #history-list li {
+    background: #fdf5f5;
+    border-left: 5px solid var(--primary);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    word-wrap: break-word; /* wrap long problem text */
+  }
+}
+
+#clear-history {
+  background: var(--danger);
+}
+
+/* === TRANSITIONS === */
+.fade-in {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 500px) {
+  .screen {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+button[disabled] {
+  background-color: #ccc !important;
+  color: #666 !important;
+  border: none;
+  text-shadow: none;
+}
+
+#level-up-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+#level-up-popup .popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  max-width: 350px;
+}
+
+#level-up-popup h2 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+#level-up-popup p {
+  margin-bottom: 20px;
+}
+
+#level-up-popup.hidden {
+  display: none;
+}
